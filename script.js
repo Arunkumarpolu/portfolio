@@ -845,6 +845,21 @@ document.addEventListener("click", event => {
         return;
     }
 
+    const trackedEvent = link.dataset.trackEvent;
+    if (trackedEvent) {
+        const parameters = {};
+
+        if (link.dataset.ctaLabel) {
+            parameters.cta_label = link.dataset.ctaLabel;
+        }
+        if (link.dataset.servicePage) {
+            parameters.service_page = link.dataset.servicePage;
+        }
+
+        pushPortfolioEvent(trackedEvent, parameters);
+        return;
+    }
+
     if (link.classList.contains("whatsapp-float")) {
         pushPortfolioEvent("whatsapp_click");
     } else if (link.hasAttribute("download")) {
