@@ -2118,7 +2118,7 @@ h3 {
     padding: 0 28px 28px
 }
 
-.education-content h4 {
+.education-content h3 {
     color: var(--primary-text);
     margin: 0 0 14px;
     font-size: clamp(1.4rem, 1.8vw, 2.2rem)
@@ -2391,6 +2391,25 @@ a:focus-visible {
 
 .input-group textarea {
     resize: none
+}
+
+.form-status {
+    min-height: 1.5em;
+    margin-top: 14px;
+    text-align: center;
+    font-size: .92rem
+}
+
+.form-status.error {
+    color: var(--danger)
+}
+
+.form-status.success {
+    color: var(--success)
+}
+
+.form-status.loading {
+    color: var(--primary-text)
 }
 
 .contact-form .btn {
@@ -3264,13 +3283,15 @@ body.light #header.scrolled {
 }
 
 .input-group input,
-.input-group textarea {
+.input-group textarea,
+.input-group select {
     background: rgb(8 12 24 / .35);
     border-color: var(--glass-border)
 }
 
 body.light .input-group input,
-body.light .input-group textarea {
+body.light .input-group textarea,
+body.light .input-group select {
     background: rgb(255 255 255 / .8)
 }
 

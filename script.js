@@ -864,12 +864,35 @@ document.addEventListener("click", event => {
         return;
     }
 
-    if (link.classList.contains("whatsapp-float")) {
-        pushPortfolioEvent("whatsapp_click");
+    if (link.classList.contains("whatsapp-float") ||
+        link.href.includes("wa.me/")) {
+        pushPortfolioEvent("whatsapp_click", {
+            link_url: link.href
+        });
+        pushPortfolioEvent("contact_click", {
+            contact_method: "whatsapp"
+        });
     } else if (link.hasAttribute("download")) {
-        pushPortfolioEvent("resume_download");
+        pushPortfolioEvent("file_download", {
+            file_name: "resume.pdf",
+            file_type: "pdf"
+        });
     } else if (link.href.includes("linkedin.com/")) {
         pushPortfolioEvent("linkedin_click");
+    } else if (link.href.startsWith("mailto:")) {
+        pushPortfolioEvent("email_click", {
+            email_address: link.href.replace("mailto:", "").split("?")[0]
+        });
+        pushPortfolioEvent("contact_click", {
+            contact_method: "email"
+        });
+    } else if (link.href.startsWith("tel:")) {
+        pushPortfolioEvent("phone_click", {
+            phone_number: link.href.replace("tel:", "")
+        });
+        pushPortfolioEvent("contact_click", {
+            contact_method: "phone"
+        });
     } else if (link.classList.contains("case-study-link")) {
         pushPortfolioEvent("case_study_click", {
             case_study_url: link.getAttribute("href"),
@@ -888,79 +911,91 @@ const contactForm =
 
 
 if (contactForm) {
+    let formStarted = false;
+    let isSubmitting = false;
+    const formStatus = document.getElementById("contact-form-status");
+    const setFormStatus = (message, type) => {
+        if (formStatus) {
+            formStatus.textContent = message;
+            formStatus.className = `form-status ${type}`;
+        }
+    };
+    const setFieldInvalid = (field, invalid) => {
+        if (field) {
+            field.setAttribute("aria-invalid", String(invalid));
+        }
+    };
+
+    contactForm.addEventListener("input", event => {
+        if (!formStarted) {
+            formStarted = true;
+            pushPortfolioEvent("form_start", {
+                form_id: "contactForm"
+            });
+        }
+        const field = event?.target;
+        if (field instanceof HTMLInputElement ||
+            field instanceof HTMLTextAreaElement ||
+            field instanceof HTMLSelectElement) {
+            setFieldInvalid(field, false);
+        }
+    });
 
     contactForm.addEventListener("submit", async (e) => {
-
-        const name =
-            document.querySelector("#name");
-
-        const email =
-            document.querySelector("#email");
-
-        const message =
-            document.querySelector("#message");
-
-
-        /*------------------------------------------
-        Required Field Validation
-        ------------------------------------------*/
-
-        if (
-            !name ||
-            !email ||
-            !message ||
-            name.value.trim() === "" ||
-            email.value.trim() === "" ||
-            message.value.trim() === ""
-        ) {
-
-            e.preventDefault();
-
-            showToast(
-                "Please fill all required fields.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        /*------------------------------------------
-        Email Validation
-        ------------------------------------------*/
-
-        const emailRegex =
-            /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-
-        if (!emailRegex.test(email.value.trim())) {
-
-            e.preventDefault();
-
-            showToast(
-                "Please enter a valid email.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
         e.preventDefault();
 
-        const submitBtn =
-            contactForm.querySelector(
-                "button[type='submit']"
-            );
+        if (isSubmitting) {
+            return;
+        }
 
+        const name = document.querySelector("#name");
+        const email = document.querySelector("#email");
+        const serviceRequired = document.querySelector("#service-required");
+        const message = document.querySelector("#message");
+        const honeypot = document.querySelector("#contact-honeypot");
 
+        [name, email, serviceRequired, message].forEach(field => setFieldInvalid(field, false));
+
+        if (!name || !email || !serviceRequired || !message ||
+            name.value.trim() === "" ||
+            email.value.trim() === "" ||
+            serviceRequired.value === "" ||
+            message.value.trim() === "") {
+            setFormStatus("Please complete all required fields.", "error");
+            showToast("Please complete all required fields.", "error");
+            const invalidField = name.value.trim() === "" ? name :
+                email.value.trim() === "" ? email :
+                    serviceRequired.value === "" ? serviceRequired : message;
+            setFieldInvalid(invalidField, true);
+            invalidField.focus();
+            return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.value.trim())) {
+            setFormStatus("Please enter a valid email address.", "error");
+            showToast("Please enter a valid email.", "error");
+            setFieldInvalid(email, true);
+            email.focus();
+            return;
+        }
+
+        if (honeypot && honeypot.value.trim() !== "") {
+            setFormStatus("We could not verify this submission.", "error");
+            return;
+        }
+
+        isSubmitting = true;
+        const submitBtn = contactForm.querySelector("button[type='submit']");
         if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.textContent =
-                "Sending...";
+            submitBtn.textContent = "Sending...";
         }
+        setFormStatus("Sending your message...", "loading");
+        pushPortfolioEvent("form_submit", {
+            form_id: "contactForm",
+            form_destination: "formspree"
+        });
 
         try {
             const response = await fetch(contactForm.action, {
@@ -975,13 +1010,20 @@ if (contactForm) {
                 throw new Error(`Contact form submission failed: ${response.status}`);
             }
 
-            pushPortfolioEvent("contact_form_submit");
             contactForm.reset();
+            formStarted = false;
+            pushPortfolioEvent("generate_lead", {
+                lead_source: "contact_form",
+                form_id: "contactForm"
+            });
+            setFormStatus("Message sent successfully.", "success");
             showToast("Message sent successfully.", "success");
         } catch (error) {
             console.error("Contact form submission failed.", error);
+            setFormStatus("Unable to send your message. Please try again.", "error");
             showToast("Unable to send your message. Please try again.", "error");
         } finally {
+            isSubmitting = false;
             if (submitBtn) {
                 submitBtn.disabled = false;
                 submitBtn.textContent = "Send Message";

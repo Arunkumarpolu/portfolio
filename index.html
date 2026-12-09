@@ -39,36 +39,61 @@
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Arunkumar Polu",
-  "url": "https://arunkumarpolu.github.io/portfolio/",
-  "image": "https://arunkumarpolu.github.io/portfolio/assets/images/profile.png",
-  "jobTitle": "SEO Specialist",
-  "description": "Arunkumar Polu is an SEO Specialist in Hyderabad specializing in Technical SEO, Programmatic SEO, Local SEO, SEO Automation, and organic search growth.",
-  "email": "mailto:poluarunkumar627@gmail.com",
-  "telephone": "+91-8309282888",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Hyderabad",
-    "addressRegion": "Telangana",
-    "addressCountry": "IN"
-  },
-  "sameAs": [
-    "https://www.linkedin.com/in/arun-polu-a41a87369/"
-  ],
-  "knowsAbout": [
-    "Technical SEO",
-    "Programmatic SEO",
-    "Local SEO",
-    "On-Page SEO",
-    "Off-Page SEO",
-    "SEO Automation",
-    "Keyword Research",
-    "Google Search Console",
-    "Google Analytics",
-    "Schema Markup",
-    "Healthcare SEO",
-    "Core Web Vitals"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://arunkumarpolu.github.io/portfolio/#person",
+      "name": "Arunkumar Polu",
+      "url": "https://arunkumarpolu.github.io/portfolio/",
+      "image": "https://arunkumarpolu.github.io/portfolio/assets/images/profile.webp",
+      "jobTitle": "SEO Specialist",
+      "description": "Arunkumar Polu is an SEO Specialist in Hyderabad specializing in Technical SEO, Programmatic SEO, Local SEO, SEO Automation, and organic search growth.",
+      "email": "mailto:poluarunkumar627@gmail.com",
+      "telephone": "+91-8309282888",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/arun-polu-a41a87369/"
+      ],
+      "knowsAbout": [
+        "Technical SEO",
+        "Programmatic SEO",
+        "Local SEO",
+        "On-Page SEO",
+        "Off-Page SEO",
+        "SEO Automation",
+        "Keyword Research",
+        "Google Search Console",
+        "Google Analytics",
+        "Schema Markup",
+        "Healthcare SEO",
+        "Core Web Vitals"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://arunkumarpolu.github.io/portfolio/#website",
+      "url": "https://arunkumarpolu.github.io/portfolio/",
+      "name": "Arunkumar Polu Portfolio",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://arunkumarpolu.github.io/portfolio/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://arunkumarpolu.github.io/portfolio/#profilepage",
+      "url": "https://arunkumarpolu.github.io/portfolio/",
+      "name": "Arunkumar Polu | SEO Specialist in Hyderabad",
+      "inLanguage": "en-IN",
+      "mainEntity": {
+        "@id": "https://arunkumarpolu.github.io/portfolio/#person"
+      }
+    }
   ]
 }
 </script>
@@ -733,7 +758,7 @@
 
                 <!-- Resume Button -->
                 <a href="assets/resume.pdf" download class="btn btn-primary"
-                    aria-label="Download Arunkumar Polu resume"><i class="fa-solid fa-download"></i> Download Resume </a>
+                    aria-label="Download Resume"><i class="fa-solid fa-download"></i> Download Resume </a>
 
                 <!-- Mobile Menu Button -->
                 <button id="menu-btn" aria-label="Open Menu" aria-controls="mobile-menu" aria-expanded="false">
@@ -825,10 +850,10 @@
                             Explore Case Studies
                         </a>
                         <a href="assets/resume.pdf" download class="btn btn-primary"
-                            aria-label="Download Arunkumar Polu resume"><i class="fa-solid fa-download"></i> Download
+                            aria-label="Download Resume"><i class="fa-solid fa-download"></i> Download
                             Resume
                         </a>
-                        <a href="https://arunkumarpolu.github.io/portfolio/#contact" class="btn btn-secondary" aria-label="Contact Arunkumar Polu"> Contact Me</a>
+                        <a href="https://arunkumarpolu.github.io/portfolio/#contact" class="btn btn-secondary" aria-label="Contact Me"> Contact Me</a>
                     </div>
                     <!-- Social Icons -->
                     <div class="hero-social">
@@ -1715,7 +1740,7 @@
                             <span class="education-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
                         </button>
                         <div class="education-content">
-                            <h4>(B.Tech)</h4>
+                            <h3>(B.Tech)</h3>
                             <p class="education-school">KITS College</p>
                             <p>Completed a Bachelor of Technology with a strong foundation in engineering concepts,
                                 analytical thinking, and technical problem-solving.</p>
@@ -1807,7 +1832,7 @@
                         </div>
                     </div>
                     <div class="contact-form glass">
-                        <form id="contactForm" action="https://formspree.io/f/mwvgpkla" method="POST">
+                        <form id="contactForm" action="https://formspree.io/f/mwvgpkla" method="POST" novalidate>
                             <div class="input-group">
                                 <label class="visually-hidden" for="enquiry-type">Enquiry type</label>
                                 <select id="enquiry-type" name="enquiry_type">
@@ -1828,13 +1853,30 @@
                                 <input type="email" id="email" name="email" placeholder="Your Email" required>
                             </div>
                             <div class="input-group">
+                                <label class="visually-hidden" for="phone">Phone Number (optional)</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Phone Number (optional)"
+                                    autocomplete="tel">
+                            </div>
+                            <div class="input-group">
                                 <label class="visually-hidden" for="website-url">Website URL</label>
                                 <input type="url" id="website-url" name="website_url" placeholder="Website URL">
                             </div>
                             <div class="input-group">
                                 <label class="visually-hidden" for="service-required">Service Required</label>
-                                <input type="text" id="service-required" name="service_required"
-                                    placeholder="Service Required">
+                                <select id="service-required" name="service_required" required>
+                                    <option value="" selected>Service Required</option>
+                                    <option>Technical SEO</option>
+                                    <option>On-Page SEO</option>
+                                    <option>Off-Page SEO</option>
+                                    <option>Local SEO</option>
+                                    <option>SEO Automation</option>
+                                    <option>Programmatic SEO</option>
+                                    <option>SEO Audit</option>
+                                    <option>SEO Reporting</option>
+                                    <option>International SEO</option>
+                                    <option>SEO Consulting</option>
+                                    <option>Other</option>
+                                </select>
                             </div>
                             <div class="input-group">
                                 <label class="visually-hidden" for="subject">Subject</label>
@@ -1845,7 +1887,13 @@
                                 <textarea id="message" name="message" rows="6" placeholder="Your Message"
                                     required></textarea>
                             </div>
+                            <div class="visually-hidden" aria-hidden="true">
+                                <label for="contact-honeypot">Leave this field empty</label>
+                                <input type="text" id="contact-honeypot" name="_gotcha" tabindex="-1"
+                                    autocomplete="off">
+                            </div>
                             <button type="submit" class="btn btn-primary">Send Message</button>
+                            <p id="contact-form-status" class="form-status" role="status" aria-live="polite"></p>
                         </form>
                     </div>
                 </div>
