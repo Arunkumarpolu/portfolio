@@ -69,6 +69,23 @@ if (progressBar) {
 BACK TO TOP
 ==================================================*/
 
+const whatsappFloat = document.querySelector(".whatsapp-float");
+const heroSection = document.getElementById("hero");
+
+if (whatsappFloat && heroSection && "IntersectionObserver" in window) {
+    const heroObserver = new IntersectionObserver(entries => {
+        whatsappFloat.classList.toggle(
+            "is-in-hero",
+            entries[0].isIntersecting
+        );
+    }, {
+        rootMargin: "-20% 0px -20% 0px",
+        threshold: 0
+    });
+
+    heroObserver.observe(heroSection);
+}
+
 const topBtn = document.getElementById("backToTop");
 
 if (topBtn) {

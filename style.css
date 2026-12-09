@@ -947,7 +947,7 @@ h3 {
     }
 
     .hero-content p {
-        min-height: 6.8em
+        min-height: 0
     }
 
     .hero-buttons {
@@ -968,12 +968,40 @@ h3 {
 }
 
 @media(max-width:576px) {
+    #hero {
+        min-height: auto;
+        padding-top: 90px;
+        padding-bottom: 70px
+    }
+
     .hero-content h1 {
-        font-size: 2.8rem
+        margin: 18px 0 12px;
+        font-size: 2.25rem;
+        line-height: 1.08
     }
 
     .hero-content h2 {
-        font-size: 1.2rem
+        min-height: 2.1em;
+        font-size: 1.05rem
+    }
+
+    .hero-content p {
+        font-size: .95rem;
+        line-height: 1.65;
+        margin-bottom: 20px
+    }
+
+    .hero-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 10px;
+        font-size: .88rem
     }
 
     .profile-card {
@@ -3030,6 +3058,15 @@ a:focus-visible {
     box-shadow: 0 12px 30px rgb(0 0 0 / .32);
 }
 
+@media (max-width: 576px) {
+    .whatsapp-float.is-in-hero {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(8px)
+    }
+}
+
 @media (max-width: 992px) {
     .scale-stats,
     .approach-grid {
@@ -3049,10 +3086,18 @@ a:focus-visible {
     }
 
     .whatsapp-float {
-        right: 18px;
-        bottom: 82px;
-        width: 54px;
-        height: 54px;
+        right: 12px;
+        bottom: 78px;
+        width: 48px;
+        height: 48px;
+        font-size: 24px
+    }
+
+    #backToTop {
+        right: 12px;
+        bottom: 18px;
+        width: 48px;
+        height: 48px
     }
 }
 
