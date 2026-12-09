@@ -109,6 +109,8 @@ function closeMobileMenu(restoreFocus = false) {
 
     mobileMenu.classList.remove("active");
     mobileMenu.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("menu-open");
+    document.body.style.overflow = "";
 
     if (overlay) {
         overlay.classList.remove("active");
@@ -134,6 +136,8 @@ if (menuBtn && mobileMenu) {
             overlay.classList.add("active");
         }
         menuBtn.setAttribute("aria-expanded", "true");
+        document.body.classList.add("menu-open");
+        document.body.style.overflow = "hidden";
 
         if (closeBtn) {
             closeBtn.focus();

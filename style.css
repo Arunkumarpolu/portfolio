@@ -241,7 +241,7 @@ p {
     position: fixed;
     inset: 0;
     overflow: hidden;
-    z-index: -1
+    z-index: 0
 }
 
 .background-blur::before,
@@ -635,7 +635,7 @@ p {
 .hero-bg {
     position: absolute;
     inset: 0;
-    z-index: -2;
+    z-index: 0;
     overflow: hidden
 }
 
@@ -1671,7 +1671,7 @@ h3 {
 .subpage-hero .hero-bg {
     position: absolute;
     inset: 0;
-    z-index: -1;
+    z-index: 0;
     overflow: hidden
 }
 
@@ -2678,7 +2678,7 @@ a:focus-visible {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
     overflow: hidden
 }
 
@@ -2753,9 +2753,9 @@ a:focus-visible {
 }
 
 .process-grid {
-    display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-    gap: 25px !important;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
     width: 100%
 }
 
@@ -2766,13 +2766,13 @@ a:focus-visible {
 
 @media (max-width:992px) {
     .process-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important
+        grid-template-columns: repeat(2, minmax(0, 1fr))
     }
 }
 
 @media (max-width:576px) {
     .process-grid {
-        grid-template-columns: 1fr !important
+        grid-template-columns: 1fr
     }
 }
 
@@ -3311,8 +3311,8 @@ body :is(
     .healthcare-grid-3,
     .healthcare-outcome-grid
 ) {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)) !important;
-    gap: clamp(18px, 2.2vw, 32px) !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: clamp(18px, 2.2vw, 32px);
 }
 
 body :is(
@@ -3350,7 +3350,7 @@ body :is(
     .healthcare-summary-grid,
     .before-after-grid
 ) {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 body .education-trigger {
@@ -3423,7 +3423,7 @@ body .education-chevron {
         .automation-summary-grid,
         .healthcare-summary-grid
     ) {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -3436,6 +3436,24 @@ body .education-chevron {
         .healthcare-summary-grid,
         .before-after-grid
     ) {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: 1fr;
     }
+}
+
+body.light .contact-cta {
+    background:
+        radial-gradient(ellipse at 10% 0%, rgb(8 145 178 / .16), transparent 45%),
+        linear-gradient(120deg, #e0f2fe, #ede9fe);
+    border-color: rgb(8 145 178 / .24);
+    box-shadow: 0 24px 70px rgb(30 41 59 / .14);
+    color: var(--white);
+}
+
+body.light .contact-cta p {
+    color: var(--gray);
+}
+
+body.light .contact-cta .btn {
+    background: #fff;
+    color: #0e7490;
 }
