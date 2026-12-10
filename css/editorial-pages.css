@@ -594,6 +594,16 @@ body.cs-page .cs-case-summary,
 body.cs-page .cs-case-points,
 body.cs-page .cs-scale-note,
 body.cs-page .cs-contact-option span { color: var(--muted) !important; }
+body.cs-page .cs-focus-list li {
+    border-color: var(--line) !important;
+    border-radius: 5px !important;
+    color: var(--muted) !important;
+    background: var(--surface-2) !important;
+}
+body.cs-page .cs-focus-dot {
+    background: var(--teal) !important;
+    box-shadow: none !important;
+}
 body.cs-page .cs-scale-value { color: var(--teal) !important; }
 body.cs-page .cs-contact-form input,
 body.cs-page .cs-contact-form select,
