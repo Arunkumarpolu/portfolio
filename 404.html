@@ -11,41 +11,60 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/portfolio/css/style.css">
     <style>
-        .not-found-shell {
-            width: min(1180px, calc(100% - 64px));
-            min-height: calc(100vh - 150px);
-            margin-inline: auto;
-            display: flex;
-            align-items: center;
-        }
-        .not-found-content {
-            max-width: 760px;
-            padding-block: clamp(72px, 12vw, 150px);
-        }
-        .not-found-kicker {
-            color: var(--teal);
-            font: 500 11px var(--font-mono);
-            letter-spacing: .04em;
-            text-transform: uppercase;
-        }
         .not-found-back {
             min-height: 44px;
             display: inline-flex;
             align-items: center;
             padding: 0 14px;
-            border: 1px solid var(--ink);
+            border: 1px solid var(--line);
             border-radius: 5px;
             color: var(--ink);
             font-size: 12px;
             font-weight: 600;
+            transition: border-color .2s ease, color .2s ease;
+        }
+        .not-found-back:hover { border-color: var(--teal); color: var(--teal); }
+        .not-found-shell {
+            width: min(1180px, calc(100% - 64px));
+            min-height: calc(100svh - 150px);
+            margin-inline: auto;
+            padding-block: clamp(52px, 8vw, 100px);
+            display: grid;
+            grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+            align-items: center;
+            gap: clamp(36px, 7vw, 92px);
+        }
+        .not-found-content { max-width: 500px; }
+        .not-found-kicker, .index-card-label, .index-card-foot, .not-found-note {
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: .06em;
+        }
+        .not-found-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--teal);
+            font-size: 10px;
+            font-weight: 600;
+        }
+        .not-found-kicker::before {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--teal);
+            content: "";
         }
         .not-found-content h1 {
-            margin: 20px 0;
-            font: 600 clamp(48px, 9vw, 104px)/.96 var(--font-display);
-            letter-spacing: -.065em;
+            max-width: 600px;
+            margin: 24px 0 18px;
+            font: 600 clamp(52px, 7.4vw, 94px)/.9 var(--font-display);
+            letter-spacing: -.075em;
         }
-        .not-found-content p {
-            max-width: 540px;
+        .not-found-content h1 span { color: var(--teal); }
+        .not-found-content > p {
+            max-width: 430px;
+            margin: 0;
             color: var(--muted);
             font-size: 15px;
             line-height: 1.8;
@@ -53,33 +72,162 @@
         .not-found-actions {
             display: flex;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
             margin-top: 30px;
         }
         .not-found-actions a {
-            min-height: 46px;
+            min-height: 48px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: 10px;
             padding: 0 16px;
-            border: 1px solid var(--ink);
+            border: 1px solid var(--line);
             border-radius: 5px;
+            color: var(--ink);
             font-size: 12px;
             font-weight: 600;
+            transition: transform .2s ease, background .2s ease, border-color .2s ease;
         }
+        .not-found-actions a:hover { transform: translateY(-2px); border-color: var(--ink); }
         .not-found-actions a:first-child {
             border-color: var(--teal);
             color: var(--white);
             background: var(--teal);
         }
-        .not-found-actions a:last-child {
-            color: var(--ink);
-            background: transparent;
-        }
-        .not-found-actions a:focus-visible {
+        .not-found-actions a:first-child:hover { background: #08584D; }
+        .not-found-actions a:focus-visible, .not-found-back:focus-visible {
             outline: 3px solid var(--gold);
             outline-offset: 4px;
         }
+        .not-found-note {
+            display: block;
+            margin-top: 24px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+        .not-found-visual {
+            position: relative;
+            min-height: 430px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border: 1px solid #D4E5DF;
+            border-radius: 10px;
+            background:
+                radial-gradient(ellipse at 68% 28%, rgb(255 255 255 / .9), transparent 42%),
+                linear-gradient(140deg, #E5F1EC 0%, #DCEFEA 54%, #D4E8E1 100%);
+            isolation: isolate;
+        }
+        .not-found-visual::before {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background-image: linear-gradient(rgb(11 107 93 / .055) 1px, transparent 1px), linear-gradient(90deg, rgb(11 107 93 / .055) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: linear-gradient(135deg, black, transparent 78%);
+            content: "";
+        }
+        .visual-code {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            color: rgb(11 107 93 / .12);
+            font: 700 clamp(120px, 20vw, 230px)/.8 var(--font-display);
+            letter-spacing: -.12em;
+            user-select: none;
+        }
+        .crawl-orbit {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: min(78%, 390px);
+            aspect-ratio: 1;
+            border: 1px solid rgb(11 107 93 / .18);
+            border-radius: 50%;
+            transform: translate(-50%, -50%) rotate(-24deg) scaleY(.62);
+        }
+        .crawl-orbit::before, .crawl-orbit::after {
+            position: absolute;
+            width: 9px;
+            height: 9px;
+            border: 2px solid #DCEFEA;
+            border-radius: 50%;
+            background: var(--teal);
+            content: "";
+        }
+        .crawl-orbit::before { top: 22%; left: 7%; }
+        .crawl-orbit::after { right: 12%; bottom: 13%; width: 6px; height: 6px; }
+        .index-card {
+            position: relative;
+            width: min(78%, 370px);
+            padding: clamp(20px, 3vw, 28px);
+            border: 1px solid rgb(18 22 28 / .11);
+            border-radius: 7px;
+            background: rgb(255 255 255 / .94);
+            box-shadow: 0 24px 60px rgb(18 40 34 / .12);
+            transform: rotate(-2deg);
+        }
+        .index-card-top, .index-card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .index-card-label { color: var(--muted); font-size: 9px; }
+        .index-card-state {
+            padding: 5px 7px;
+            border-radius: 3px;
+            color: #704700;
+            background: #F7EBCD;
+            font: 600 8px var(--font-mono);
+        }
+        .index-search {
+            margin-top: 24px;
+            padding: 11px 12px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            color: var(--muted);
+            font: 10px var(--font-mono);
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .index-search span { margin-right: 7px; color: var(--teal); }
+        .index-result { padding: 23px 0 19px; }
+        .index-result h2 {
+            margin: 8px 0 7px;
+            color: var(--ink);
+            font: 600 clamp(21px, 3vw, 28px)/1.08 var(--font-display);
+            letter-spacing: -.045em;
+        }
+        .index-result p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.65;
+        }
+        .index-card-foot {
+            padding-top: 13px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 8px;
+        }
+        .index-card-foot strong { color: var(--teal); font-weight: 600; }
+        .not-found-caption {
+            position: absolute;
+            right: 20px;
+            bottom: 17px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: #38564F;
+            font: 9px var(--font-mono);
+        }
+        .caption-signal { display: inline-flex; align-items: center; gap: 7px; }
+        .caption-signal::before { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); content: ""; }
         .not-found-footer {
             padding: 20px 32px;
             border-top: 1px solid var(--line);
@@ -87,10 +235,35 @@
             font-size: 11px;
             text-align: center;
         }
+        @media (prefers-reduced-motion: no-preference) {
+            .crawl-orbit::before { animation: signal-pulse 2.8s ease-in-out infinite; }
+            @keyframes signal-pulse {
+                50% { box-shadow: 0 0 0 7px rgb(11 107 93 / .09); }
+            }
+        }
+        @media (max-width: 800px) {
+            .not-found-shell { grid-template-columns: 1fr; gap: 42px; }
+            .not-found-content { max-width: 650px; }
+            .not-found-visual { min-height: 390px; }
+            .index-card { width: min(72%, 370px); }
+        }
         @media (max-width: 600px) {
-            .not-found-shell { width: calc(100% - 40px); }
-            .not-found-content p { font-size: 14px; }
+            .not-found-shell { width: calc(100% - 40px); padding-block: 48px 56px; gap: 34px; }
+            .not-found-content h1 { font-size: clamp(48px, 14vw, 68px); }
+            .not-found-content > p { font-size: 14px; }
+            .not-found-visual { min-height: 340px; }
+            .index-card { width: 82%; padding: 18px; }
+            .visual-code { top: 30px; left: 12px; font-size: 130px; }
+            .not-found-caption { right: 12px; bottom: 13px; left: 12px; font-size: 8px; }
             .not-found-footer { padding-inline: 20px; }
+        }
+        @media (max-width: 380px) {
+            .not-found-back { padding-inline: 9px; font-size: 10px; }
+            .not-found-visual { min-height: 320px; }
+            .index-card { width: 88%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .not-found-actions a, .not-found-back { transition: none; }
         }
     </style>
 </head>
@@ -106,15 +279,40 @@
         </div>
     </header>
     <main class="not-found-shell" id="main">
-        <div class="not-found-content">
-            <span class="not-found-kicker">404 · Page not found</span>
-            <h1>This page isn’t here.</h1>
-            <p>The link may be outdated or the address may have changed. Return to the portfolio or browse the case studies to find what you need.</p>
+        <section class="not-found-content" aria-labelledby="not-found-title">
+            <span class="not-found-kicker">404 / URL not found</span>
+            <h1 id="not-found-title">This path took a <span>detour.</span></h1>
+            <p>The page may have moved, or this address may have a typo. The good news: the rest of the portfolio is still right where it should be.</p>
             <div class="not-found-actions">
-                <a href="/portfolio/">Back to home</a>
-                <a href="/portfolio/case-studies/">Browse case studies</a>
+                <a href="/portfolio/">Back to the portfolio <span aria-hidden="true">↗</span></a>
+                <a href="/portfolio/case-studies/">Browse case studies <span aria-hidden="true">↗</span></a>
             </div>
-        </div>
+            <span class="not-found-note">Choose a working path to continue</span>
+        </section>
+        <aside class="not-found-visual" aria-label="Illustration of a missing page in a site index">
+            <span class="visual-code" aria-hidden="true">404</span>
+            <span class="crawl-orbit" aria-hidden="true"></span>
+            <div class="index-card">
+                <div class="index-card-top">
+                    <span class="index-card-label">Portfolio index</span>
+                    <span class="index-card-state">NO MATCH</span>
+                </div>
+                <div class="index-search"><span aria-hidden="true">⌕</span>site:arunkumarpolu.github.io/portfolio/</div>
+                <div class="index-result">
+                    <span class="index-card-label">Search result / 00</span>
+                    <h2>No result found.</h2>
+                    <p>This URL isn't in the index. Try the portfolio home or explore a case study instead.</p>
+                </div>
+                <div class="index-card-foot">
+                    <span>Requested path</span>
+                    <strong>HTTP 404</strong>
+                </div>
+            </div>
+            <div class="not-found-caption">
+                <span class="caption-signal">The site is still online</span>
+                <span>Hyderabad · IN</span>
+            </div>
+        </aside>
     </main>
     <footer class="not-found-footer">
         Arunkumar Polu · Technical SEO Specialist · Hyderabad, India
