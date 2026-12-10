@@ -1,0 +1,709 @@
+:root {
+    --primary: #0B6B5D;
+    --primary-text: #0B6B5D;
+    --secondary: #0B6B5D;
+    --accent: #8A5A00;
+    --success: #0B6B5D;
+    --warning: #8A5A00;
+    --bg: #F5F3EC;
+    --surface: #FFFFFF;
+    --surface-2: #EEECE4;
+    --white: #12161C;
+    --gray: #4F5762;
+    --gray-light: #4F5762;
+    --glass: rgb(255 255 255 / .72);
+    --glass-border: #DDD9CC;
+    --shadow-lg: 0 22px 55px rgb(18 22 28 / .08);
+    --shadow-md: 0 12px 30px rgb(18 22 28 / .07);
+    --radius: 8px;
+    --transition: .25s ease;
+    --paper: #F5F3EC;
+    --ink: #12161C;
+    --muted: #4F5762;
+    --line: #DDD9CC;
+    --teal: #0B6B5D;
+    --teal-soft: #DCEFEA;
+    --gold: #8A5A00;
+    --gold-dark: #E3B04B;
+}
+
+body,
+body.light,
+body.cs-page {
+    --bg: #F5F3EC;
+    --surface: #FFFFFF;
+    --surface-2: #EEECE4;
+    --white: #12161C;
+    --gray: #4F5762;
+    --gray-light: #4F5762;
+    --primary: #0B6B5D;
+    --primary-text: #0B6B5D;
+    --secondary: #0B6B5D;
+    --accent: #8A5A00;
+    --glass: rgb(255 255 255 / .72);
+    --glass-border: #DDD9CC;
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: "Inter", "Poppins", sans-serif;
+}
+
+body.cs-page {
+    --cs-blue: #0B6B5D;
+    --cs-blue-bright: #0B6B5D;
+    --cs-border: #DDD9CC;
+    --cs-muted: #4F5762;
+    --cs-panel: #FFFFFF;
+    background: var(--paper) !important;
+    background-image: none !important;
+    color: var(--ink) !important;
+    font-family: "Inter", "Poppins", sans-serif !important;
+}
+
+html { scroll-padding-top: 88px; }
+body *, body *::before, body *::after { box-sizing: border-box; }
+body h1, body h2, body h3, body h4, body h5 {
+    color: var(--ink);
+    font-family: "Space Grotesk", "Poppins", sans-serif;
+    letter-spacing: -.035em;
+}
+body p, body li { color: var(--muted); }
+body a { color: inherit; }
+body a:hover { color: var(--teal); }
+body :focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+body .container,
+body .healthcare-container,
+body .automation-container,
+body .case-study-container,
+body .cs-container {
+    width: min(1180px, calc(100% - 64px));
+    margin-inline: auto;
+}
+
+#progress-bar { background: var(--teal); }
+.background-blur,
+.particles,
+.hero-bg,
+.gradient-circle,
+.grid-overlay { display: none !important; }
+
+#header,
+.cs-header {
+    position: sticky !important;
+    top: 0;
+    z-index: 1000;
+    min-height: 78px;
+    border-bottom: 1px solid var(--line) !important;
+    background: rgb(245 243 236 / .96) !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+#header .container,
+.cs-header-inner {
+    width: min(1180px, calc(100% - 64px));
+    min-height: 78px;
+    margin-inline: auto;
+}
+#header .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink) !important;
+    font: 600 16px "Space Grotesk", "Poppins", sans-serif;
+}
+#header .logo::before {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 6px;
+    color: #FFFFFF;
+    background: var(--teal);
+    content: "AP";
+    font: 600 12px "JetBrains Mono", monospace;
+    letter-spacing: -.08em;
+}
+#header .nav-links a,
+.cs-nav a {
+    color: var(--muted) !important;
+    font: 500 12px "Inter", "Poppins", sans-serif;
+}
+#header .nav-links a:hover,
+#header .nav-links a.active,
+.cs-nav a:hover,
+.cs-nav a[aria-current="page"] { color: var(--teal) !important; }
+#header .nav-submenu {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: #FFFFFF;
+    box-shadow: 0 14px 34px rgb(18 22 28 / .1);
+}
+#header .nav-submenu a { color: var(--ink) !important; }
+#theme-toggle,
+#menu-btn,
+#close-menu,
+.cs-menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--line) !important;
+    border-radius: 5px !important;
+    color: var(--ink) !important;
+    background: transparent !important;
+}
+#theme-toggle { display: none !important; }
+#theme-toggle:hover,
+#menu-btn:hover,
+#close-menu:hover,
+.cs-menu-toggle:hover {
+    border-color: var(--teal) !important;
+    color: var(--teal) !important;
+}
+#mobile-menu {
+    color: var(--ink) !important;
+    background: var(--paper) !important;
+    box-shadow: 0 20px 50px rgb(18 22 28 / .12);
+}
+#mobile-menu a { color: var(--ink) !important; }
+#mobile-menu a:hover { color: var(--teal) !important; }
+.menu-overlay { background: rgb(18 22 28 / .32) !important; }
+
+.service-breadcrumb,
+.healthcare-breadcrumb,
+.automation-breadcrumb,
+.case-breadcrumb {
+    width: min(1180px, calc(100% - 64px));
+    margin-inline: auto;
+    padding-block: 20px 10px !important;
+    color: var(--muted);
+    font: 10px "JetBrains Mono", monospace !important;
+}
+.service-breadcrumb a,
+.healthcare-breadcrumb a,
+.automation-breadcrumb a,
+.case-breadcrumb a { color: var(--teal) !important; }
+.service-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.subpage-hero,
+.service-hero,
+main > .hero,
+.healthcare-hero,
+.automation-hero,
+.case-study-hero,
+.cs-hero {
+    min-height: 0 !important;
+    padding: clamp(58px, 8vw, 100px) 0 clamp(58px, 8vw, 96px) !important;
+    overflow: hidden;
+    color: var(--ink) !important;
+    background:
+        radial-gradient(ellipse at 82% 18%, rgb(220 239 234 / .72), transparent 34rem),
+        var(--paper) !important;
+}
+.cs-hero::after { display: none !important; }
+.subpage-hero-content,
+.healthcare-hero-content,
+.automation-hero-content,
+.case-study-hero-content { max-width: 900px; }
+.subpage-hero h1,
+.service-hero h1,
+main > .hero h1,
+.healthcare-hero h1,
+.automation-hero h1,
+.case-study-hero h1,
+.cs-hero h1 {
+    max-width: 970px;
+    margin: 20px 0 18px !important;
+    color: var(--ink) !important;
+    font: 600 clamp(40px, 7vw, 82px)/.98 "Space Grotesk", "Poppins", sans-serif !important;
+    letter-spacing: -.065em !important;
+}
+.subpage-hero h1 span,
+.service-hero h1 span,
+.healthcare-hero h1 span,
+.automation-hero h1 span,
+.case-study-hero h1 span,
+.cs-hero h1 span { color: var(--teal) !important; }
+.subpage-hero p,
+.service-hero p,
+main > .hero > .container > .section-heading > p,
+.healthcare-hero p,
+.automation-hero p,
+.case-study-hero p,
+.cs-hero-copy {
+    max-width: 760px;
+    color: var(--muted) !important;
+    font-size: clamp(14px, 1.5vw, 17px) !important;
+    line-height: 1.8 !important;
+}
+.hero-tag,
+.healthcare-label,
+.automation-label,
+.case-label,
+.cs-hero-panel-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px !important;
+    border: 1px solid rgb(11 107 93 / .18);
+    border-radius: 4px !important;
+    color: var(--teal) !important;
+    background: var(--teal-soft) !important;
+    font: 500 10px "JetBrains Mono", monospace !important;
+    letter-spacing: .02em !important;
+    text-transform: uppercase;
+}
+.section-tag,
+.cs-eyebrow,
+.healthcare-section-tag,
+.automation-section-tag,
+.case-section-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: var(--teal) !important;
+    background: transparent !important;
+    font: 500 10px "JetBrains Mono", monospace !important;
+    letter-spacing: .02em !important;
+    text-transform: uppercase;
+}
+
+.subpage-section,
+.service-content-section,
+.service-faq-section,
+.service-page-cta,
+.subpage-cta,
+.healthcare-section,
+.automation-section,
+.case-section,
+.cs-section {
+    padding-block: clamp(64px, 8vw, 104px) !important;
+    color: var(--ink) !important;
+    background: transparent !important;
+}
+.process-section,
+.healthcare-summary,
+.automation-summary,
+.project-summary,
+.cs-section-alt {
+    background: #EEECE4 !important;
+}
+.section-heading,
+.healthcare-section-header,
+.automation-section-header,
+.case-section-header,
+.cs-section-heading {
+    max-width: 800px;
+    margin-bottom: clamp(30px, 5vw, 54px) !important;
+    text-align: left !important;
+}
+.section-heading h2,
+.healthcare-section h2,
+.automation-section h2,
+.case-section h2,
+.cs-section-heading h2 {
+    margin: 14px 0 !important;
+    color: var(--ink) !important;
+    font: 600 clamp(30px, 4.5vw, 54px)/1.02 "Space Grotesk", "Poppins", sans-serif !important;
+    letter-spacing: -.055em !important;
+}
+.section-heading p,
+.healthcare-section-header p,
+.automation-section-header p,
+.case-section-header p,
+.cs-section-heading p:not(.cs-eyebrow) {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+    line-height: 1.85 !important;
+}
+
+.service-card,
+.process-card,
+.service-faq-item,
+.healthcare-summary-card,
+.healthcare-card,
+.healthcare-step,
+.page-type-card,
+.healthcare-check-item,
+.healthcare-tool,
+.healthcare-recommendation,
+.healthcare-outcome,
+.automation-summary-card,
+.automation-card,
+.automation-check-item,
+.automation-tool,
+.automation-recommendation,
+.deliverable-card,
+.workflow-step,
+.summary-card,
+.case-card,
+.check-item,
+.tool-item,
+.audit-step,
+.recommendation-item,
+.result-card,
+.cs-case-card,
+.cs-scale-card,
+.cs-process-card,
+.cs-skill-card,
+.cs-contact-option,
+.cs-hero-panel {
+    border: 1px solid var(--line) !important;
+    border-radius: 7px !important;
+    color: var(--ink) !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 10px 28px rgb(18 22 28 / .045) !important;
+    backdrop-filter: none !important;
+}
+.service-card,
+.process-card,
+.healthcare-card,
+.healthcare-step,
+.page-type-card,
+.healthcare-check-item,
+.healthcare-summary-card,
+.automation-card,
+.automation-check-item,
+.automation-summary-card,
+.deliverable-card,
+.workflow-step,
+.summary-card,
+.case-card,
+.check-item,
+.audit-step,
+.result-card,
+.cs-case-card,
+.cs-scale-card,
+.cs-process-card,
+.cs-skill-card,
+.cs-contact-option { padding: clamp(18px, 2.5vw, 28px) !important; }
+.service-card:hover,
+.process-card:hover,
+.healthcare-card:hover,
+.cs-case-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(11 107 93 / .42) !important;
+    box-shadow: 0 17px 38px rgb(18 22 28 / .09) !important;
+}
+.service-card h3,
+.process-card h3,
+.healthcare-card h3,
+.healthcare-step h3,
+.automation-card h3,
+.case-card h3,
+.cs-case-card h3 {
+    color: var(--ink) !important;
+    font: 600 20px/1.2 "Space Grotesk", "Poppins", sans-serif !important;
+}
+.service-card p,
+.process-card p,
+.healthcare-card p,
+.healthcare-step p,
+.automation-card p,
+.case-card p,
+.cs-case-card p,
+.service-faq-item p {
+    color: var(--muted) !important;
+    font-size: 12px;
+    line-height: 1.8;
+}
+.service-icon,
+.healthcare-number,
+.automation-number,
+.process-number {
+    border: 1px solid rgb(11 107 93 / .16) !important;
+    border-radius: 5px !important;
+    color: var(--teal) !important;
+    background: var(--teal-soft) !important;
+}
+.healthcare-number,
+.automation-number,
+.process-number { width: 42px; height: 42px; }
+.healthcare-card-icon,
+.automation-card-icon,
+.case-card-icon {
+    border: 0 !important;
+    border-radius: 0 !important;
+    color: var(--teal) !important;
+    background: transparent !important;
+}
+.service-faq-item summary {
+    min-height: 50px;
+    color: var(--ink) !important;
+    font: 600 15px "Space Grotesk", "Poppins", sans-serif;
+}
+.service-faq-item[open] summary { color: var(--teal) !important; }
+.check-icon,
+.healthcare-check-icon,
+.automation-check-icon,
+.healthcare-check-icon i,
+.automation-check-icon i { color: var(--teal) !important; }
+
+.btn,
+.case-btn,
+.healthcare-btn,
+.automation-btn,
+.cs-button,
+.cs-nav-cta {
+    min-height: 46px;
+    border: 1px solid var(--ink) !important;
+    border-radius: 5px !important;
+    color: var(--ink) !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font: 600 11px "Inter", "Poppins", sans-serif !important;
+    transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.btn-primary,
+.case-btn-primary,
+.healthcare-btn-primary,
+.automation-btn-primary,
+.cs-button-primary,
+#header .btn-primary {
+    border-color: var(--teal) !important;
+    color: #FFFFFF !important;
+    background: var(--teal) !important;
+}
+.btn-primary:hover,
+.case-btn-primary:hover,
+.healthcare-btn-primary:hover,
+.automation-btn-primary:hover,
+.cs-button-primary:hover,
+#header .btn-primary:hover {
+    border-color: #084F45 !important;
+    color: #FFFFFF !important;
+    background: #084F45 !important;
+    transform: translateY(-2px);
+}
+.btn-secondary:hover,
+.case-btn:hover,
+.healthcare-btn:hover,
+.automation-btn:hover,
+.cs-button-secondary:hover {
+    border-color: var(--teal) !important;
+    color: #FFFFFF !important;
+    background: var(--teal) !important;
+}
+.service-link,
+.footer-inner a,
+.footer-contact a,
+.cs-text-link,
+.cs-footer a { color: var(--teal) !important; }
+.service-link:hover,
+.cs-text-link:hover { color: var(--gold) !important; }
+.experience-tags span,
+.competency-tags span,
+.learning-tags span {
+    border-color: var(--line) !important;
+    color: var(--teal) !important;
+    background: var(--teal-soft) !important;
+}
+.cs-card-category,
+.cs-card-number,
+.cs-scale-label { border: 0 !important; color: var(--teal) !important; background: transparent !important; }
+
+.healthcare-table-wrapper,
+.automation-table-wrapper,
+.case-table-wrapper { border-color: var(--line) !important; }
+.healthcare-table-wrapper table,
+.automation-table-wrapper table,
+.case-table-wrapper table {
+    border-color: var(--line) !important;
+    background: #FFFFFF !important;
+}
+.healthcare-table-wrapper th,
+.automation-table-wrapper th,
+.case-table-wrapper th {
+    color: var(--ink) !important;
+    background: var(--teal-soft) !important;
+}
+.healthcare-table-wrapper td,
+.automation-table-wrapper td,
+.case-table-wrapper td {
+    border-color: var(--line) !important;
+    color: var(--muted) !important;
+}
+.healthcare-cta,
+.automation-cta,
+.case-cta,
+.cs-contact {
+    padding-block: clamp(64px, 8vw, 100px) !important;
+    color: #FFFFFF !important;
+    background: #12161C !important;
+}
+.healthcare-cta-box,
+.automation-cta-box,
+.case-cta-box {
+    border: 1px solid rgb(255 255 255 / .18) !important;
+    border-radius: 7px !important;
+    color: #FFFFFF !important;
+    background: #12161C !important;
+    box-shadow: none !important;
+}
+.healthcare-cta h2,
+.healthcare-cta p,
+.automation-cta h2,
+.automation-cta p,
+.case-cta h2,
+.case-cta p,
+.cs-contact h2,
+.cs-contact p { color: #FFFFFF !important; }
+.healthcare-cta h2,
+.automation-cta h2,
+.case-cta h2,
+.cs-contact h2 { font-family: "Space Grotesk", "Poppins", sans-serif; }
+.healthcare-cta .healthcare-btn-primary,
+.automation-cta .automation-btn-primary,
+.case-cta .case-btn-primary {
+    border-color: var(--gold-dark) !important;
+    color: var(--ink) !important;
+    background: var(--gold-dark) !important;
+}
+
+#footer,
+.cs-footer {
+    color: #FFFFFF !important;
+    background: #0E1115 !important;
+}
+#footer p,
+#footer a,
+.cs-footer p,
+.cs-footer a { color: #D3DAD7 !important; }
+#footer a:hover,
+.cs-footer a:hover { color: var(--gold-dark) !important; }
+
+body.cs-page .cs-header { border-color: var(--line) !important; }
+body.cs-page .cs-brand { color: var(--ink) !important; font-family: "Space Grotesk", sans-serif; }
+body.cs-page .cs-brand-mark {
+    border-color: rgb(11 107 93 / .2) !important;
+    border-radius: 6px !important;
+    color: #FFFFFF !important;
+    background: var(--teal) !important;
+}
+body.cs-page .cs-brand small { color: var(--muted) !important; }
+body.cs-page .cs-hero h1,
+body.cs-page .cs-section-heading h2 { color: var(--ink) !important; }
+body.cs-page .cs-section-heading { text-align: left !important; }
+body.cs-page .cs-case-summary,
+body.cs-page .cs-case-points,
+body.cs-page .cs-scale-note,
+body.cs-page .cs-contact-option span { color: var(--muted) !important; }
+body.cs-page .cs-scale-value { color: var(--teal) !important; }
+body.cs-page .cs-contact-form input,
+body.cs-page .cs-contact-form select,
+body.cs-page .cs-contact-form textarea {
+    border-color: #686E72 !important;
+    color: #FFFFFF !important;
+    background: #20262B !important;
+}
+body.cs-page .cs-contact-form label { color: #FFFFFF !important; }
+body.cs-page .cs-contact-form .cs-button {
+    border-color: var(--gold-dark) !important;
+    color: var(--ink) !important;
+    background: var(--gold-dark) !important;
+}
+body.cs-page .cs-contact-form .cs-button:hover { background: #F0C46A !important; }
+body.cs-page .cs-floating-whatsapp {
+    border: 1px solid var(--teal) !important;
+    color: #FFFFFF !important;
+    background: var(--teal) !important;
+}
+.whatsapp-float {
+    border: 1px solid var(--teal) !important;
+    color: #FFFFFF !important;
+    background: var(--teal) !important;
+}
+.whatsapp-float:hover { background: #084F45 !important; }
+
+@media (max-width: 900px) {
+    body .container,
+    body .healthcare-container,
+    body .automation-container,
+    body .case-study-container,
+    body .cs-container,
+    #header .container,
+    .cs-header-inner,
+    .service-breadcrumb,
+    .healthcare-breadcrumb,
+    .automation-breadcrumb,
+    .case-breadcrumb {
+        width: min(100% - 48px, 720px);
+    }
+}
+@media (max-width: 600px) {
+    html { scroll-padding-top: 72px; }
+    body .container,
+    body .healthcare-container,
+    body .automation-container,
+    body .case-study-container,
+    body .cs-container,
+    #header .container,
+    .cs-header-inner,
+    .service-breadcrumb,
+    .healthcare-breadcrumb,
+    .automation-breadcrumb,
+    .case-breadcrumb {
+        width: calc(100% - 40px);
+    }
+    #header,
+    #header .container,
+    .cs-header,
+    .cs-header-inner { min-height: 68px; }
+    .subpage-hero,
+    .service-hero,
+    main > .hero,
+    .healthcare-hero,
+    .automation-hero,
+    .case-study-hero,
+    .cs-hero { padding-block: 48px 58px !important; }
+    .subpage-hero h1,
+    .service-hero h1,
+    main > .hero h1,
+    .healthcare-hero h1,
+    .automation-hero h1,
+    .case-study-hero h1,
+    .cs-hero h1 { font-size: clamp(36px, 11vw, 54px) !important; }
+    .subpage-section,
+    .service-content-section,
+    .service-faq-section,
+    .service-page-cta,
+    .subpage-cta,
+    .healthcare-section,
+    .automation-section,
+    .case-section,
+    .cs-section { padding-block: 58px !important; }
+    .services-grid,
+    .process-grid { grid-template-columns: minmax(0, 1fr) !important; }
+    .healthcare-grid-3,
+    .automation-grid-3,
+    .case-grid-3 { grid-template-columns: minmax(0, 1fr) !important; }
+    .healthcare-summary-grid,
+    .automation-summary-grid,
+    .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .healthcare-checklist,
+    .automation-checklist,
+    .seo-checklist { grid-template-columns: minmax(0, 1fr) !important; }
+    .healthcare-step,
+    .audit-step { grid-template-columns: 48px minmax(0, 1fr) !important; gap: 14px !important; }
+    .healthcare-cta-box,
+    .automation-cta-box,
+    .case-cta-box { padding: 28px 20px !important; }
+    .cs-nav { background: var(--paper) !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body *,
+    body *::before,
+    body *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
