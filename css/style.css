@@ -461,7 +461,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .contact-action:hover b { transform: translate(3px, -3px); }
 .contact-form-wrap { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(30px, 8vw, 100px); margin-top: 68px; padding-top: 35px; border-top: 1px solid rgb(255 255 255 / .2); }
 .contact-form-wrap h3 { margin: 0 0 10px; font: 600 28px/1.1 var(--font-display); letter-spacing: -.04em; }
-.contact-form-wrap > div > p { margin: 0; color: #B9C1BE; font-size: 11px; }
+.contact-intro { display: flex; flex-direction: column; justify-content: flex-start; gap: 32px; }
+.contact-intro-kicker { display: inline-block; margin-bottom: 14px; color: var(--gold-dark); font: 9px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.contact-intro-heading p { max-width: 290px; margin: 0; color: #B9C1BE; font-size: 11px; line-height: 1.7; }
+.contact-brief { padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .2); }
+.contact-brief > span { color: #B9C1BE; font: 9px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.contact-brief ol { display: grid; margin: 12px 0 0; padding: 0; list-style: none; }
+.contact-brief li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-top: 1px solid rgb(255 255 255 / .12); }
+.contact-brief li > span { padding-top: 2px; color: var(--gold-dark); font: 9px var(--font-mono); }
+.contact-brief li strong { display: block; color: #E7EAE8; font: 500 13px var(--font-display); }
+.contact-brief li small { display: block; margin-top: 3px; color: #B9C1BE; font-size: 10px; line-height: 1.5; }
+.contact-brief-note { margin: 10px 0 0; padding-left: 10px; border-left: 2px solid var(--teal); color: #C5CBC8; font-size: 10px; line-height: 1.65; }
 .contact-form-wrap form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
 .contact-form-wrap label { grid-column: span 2; margin-top: 8px; color: #E7EAE8; font-size: 10px; }
 .contact-form-wrap label span { color: #B9C1BE; }
