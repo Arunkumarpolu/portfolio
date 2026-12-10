@@ -458,6 +458,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .contact-form-wrap form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
 .contact-form-wrap label { grid-column: span 2; margin-top: 8px; color: #E7EAE8; font-size: 10px; }
 .contact-form-wrap label span { color: #B9C1BE; }
+.contact-form-wrap label .field-required { color: var(--gold-dark); font-weight: 600; }
+.contact-form-wrap label .field-optional { color: #B9C1BE; }
 .contact-form-wrap input, .contact-form-wrap select, .contact-form-wrap textarea {
     grid-column: span 2;
     width: 100%;
@@ -476,6 +478,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .button-light { color: var(--ink); background: var(--gold-dark); }
 .button-light:hover { background: #F0C46A; }
 .form-status { grid-column: span 2; min-height: 20px; margin: 4px 0 0; color: #D3DAD7; font-size: 11px; }
+.form-privacy-note { grid-column: span 2; margin: 0; color: #B9C1BE; font-size: 10px; line-height: 1.6; }
+.form-privacy-note a { color: var(--gold-dark); text-decoration: underline; text-underline-offset: 3px; }
 .form-status.error { color: #FFB8AA; }.form-status.success { color: #A9E3CE; }
 .site-footer { color: var(--white); background: #0E1115; }
 .footer-main, .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; }

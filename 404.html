@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#F5F3EC">
+    <title>Page Not Found | Arunkumar Polu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/portfolio/css/style.css">
+    <style>
+        .not-found-shell {
+            width: min(1180px, calc(100% - 64px));
+            min-height: calc(100vh - 150px);
+            margin-inline: auto;
+            display: flex;
+            align-items: center;
+        }
+        .not-found-content {
+            max-width: 760px;
+            padding-block: clamp(72px, 12vw, 150px);
+        }
+        .not-found-kicker {
+            color: var(--teal);
+            font: 500 11px var(--font-mono);
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+        .not-found-back {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 14px;
+            border: 1px solid var(--ink);
+            border-radius: 5px;
+            color: var(--ink);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .not-found-content h1 {
+            margin: 20px 0;
+            font: 600 clamp(48px, 9vw, 104px)/.96 var(--font-display);
+            letter-spacing: -.065em;
+        }
+        .not-found-content p {
+            max-width: 540px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+        .not-found-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        .not-found-actions a {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 16px;
+            border: 1px solid var(--ink);
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .not-found-actions a:first-child {
+            border-color: var(--teal);
+            color: var(--white);
+            background: var(--teal);
+        }
+        .not-found-actions a:last-child {
+            color: var(--ink);
+            background: transparent;
+        }
+        .not-found-actions a:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 4px;
+        }
+        .not-found-footer {
+            padding: 20px 32px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 11px;
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .not-found-shell { width: calc(100% - 40px); }
+            .not-found-content p { font-size: 14px; }
+            .not-found-footer { padding-inline: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="/portfolio/" aria-label="Arunkumar Polu home">
+                <span class="brand-mark" aria-hidden="true">AP</span>
+                <span>Arunkumar</span>
+            </a>
+            <a class="not-found-back" href="/portfolio/#work">Back to portfolio</a>
+        </div>
+    </header>
+    <main class="not-found-shell" id="main">
+        <div class="not-found-content">
+            <span class="not-found-kicker">404 · Page not found</span>
+            <h1>This page isn’t here.</h1>
+            <p>The link may be outdated or the address may have changed. Return to the portfolio or browse the case studies to find what you need.</p>
+            <div class="not-found-actions">
+                <a href="/portfolio/">Back to home</a>
+                <a href="/portfolio/case-studies/">Browse case studies</a>
+            </div>
+        </div>
+    </main>
+    <footer class="not-found-footer">
+        Arunkumar Polu · Technical SEO Specialist · Hyderabad, India
+    </footer>
+</body>
+</html>

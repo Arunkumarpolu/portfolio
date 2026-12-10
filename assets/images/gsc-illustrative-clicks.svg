@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1188" height="767" viewBox="0 0 1188 767" role="img" aria-labelledby="title description">
+  <title id="title">Illustrative organic clicks chart</title>
+  <desc id="description">A synthetic, unlabeled trend line for organic clicks from April 17, 2024 through February 2025. It is not client or employer performance data.</desc>
+  <defs>
+    <linearGradient id="area" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#0B6B5D" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#0B6B5D" stop-opacity=".015"/>
+    </linearGradient>
+  </defs>
+  <rect width="1188" height="767" fill="#F5F3EC"/>
+  <rect x="22" y="22" width="1144" height="723" rx="14" fill="#FFFFFF" stroke="#DDD9CC" stroke-width="2"/>
+  <text x="66" y="82" fill="#4F5762" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="2">SEARCH PERFORMANCE</text>
+  <rect x="839" y="47" width="281" height="42" rx="5" fill="#DCEFEA"/>
+  <text x="979" y="74" text-anchor="middle" fill="#0B6B5D" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600" letter-spacing="1">ILLUSTRATIVE · NOT CLIENT DATA</text>
+  <text x="66" y="150" fill="#12161C" font-family="Space Grotesk, Inter, Arial, sans-serif" font-size="32" font-weight="600">Organic clicks</text>
+  <text x="66" y="183" fill="#4F5762" font-family="Inter, Arial, sans-serif" font-size="16">Google Search Console-style example · Apr 17, 2024 – Feb 2025</text>
+  <g stroke="#DDD9CC" stroke-width="1">
+    <path d="M92 264H1096"/>
+    <path d="M92 342H1096"/>
+    <path d="M92 420H1096"/>
+    <path d="M92 498H1096"/>
+    <path d="M92 576H1096"/>
+  </g>
+  <path d="M92 549 C153 536 171 493 224 501 S299 472 354 485 S426 421 479 443 S555 407 610 420 S684 378 741 391 S816 340 874 363 S946 310 1001 326 S1064 289 1096 298 L1096 576 L92 576 Z" fill="url(#area)"/>
+  <path d="M92 549 C153 536 171 493 224 501 S299 472 354 485 S426 421 479 443 S555 407 610 420 S684 378 741 391 S816 340 874 363 S946 310 1001 326 S1064 289 1096 298" fill="none" stroke="#0B6B5D" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+  <g fill="#FFFFFF" stroke="#0B6B5D" stroke-width="4">
+    <circle cx="92" cy="549" r="7"/>
+    <circle cx="224" cy="501" r="7"/>
+    <circle cx="354" cy="485" r="7"/>
+    <circle cx="479" cy="443" r="7"/>
+    <circle cx="610" cy="420" r="7"/>
+    <circle cx="741" cy="391" r="7"/>
+    <circle cx="874" cy="363" r="7"/>
+    <circle cx="1001" cy="326" r="7"/>
+    <circle cx="1096" cy="298" r="7"/>
+  </g>
+  <g fill="#4F5762" font-family="Inter, Arial, sans-serif" font-size="13">
+    <text x="92" y="610">Apr 17, 2024</text>
+    <text x="320" y="610">Jun 2024</text>
+    <text x="520" y="610">Aug 2024</text>
+    <text x="720" y="610">Oct 2024</text>
+    <text x="900" y="610">Dec 2024</text>
+    <text x="1096" y="610" text-anchor="end">Feb 2025</text>
+  </g>
+  <rect x="66" y="660" width="1056" height="48" rx="5" fill="#EEECE4"/>
+  <text x="594" y="690" text-anchor="middle" fill="#4F5762" font-family="Inter, Arial, sans-serif" font-size="15">Illustrative visualization only · No actual client or employer results shown</text>
+</svg>
