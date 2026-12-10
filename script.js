@@ -891,7 +891,7 @@ document.addEventListener("click", event => {
         });
     } else if (link.hasAttribute("download")) {
         pushPortfolioEvent("file_download", {
-            file_name: "resume.pdf",
+            file_name: "Arunkumar-Polu-SEO-Resume.pdf",
             file_type: "pdf"
         });
     } else if (link.href.includes("linkedin.com/")) {
