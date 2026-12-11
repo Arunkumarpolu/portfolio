@@ -12,8 +12,12 @@
 
         menuButton.addEventListener("click", () => {
             const expanded = menuButton.getAttribute("aria-expanded") === "true";
-            menuButton.setAttribute("aria-expanded", String(!expanded));
-            navigation.classList.toggle("is-open", !expanded);
+            const shouldOpen = !expanded;
+            menuButton.setAttribute("aria-expanded", String(shouldOpen));
+            navigation.classList.toggle("is-open", shouldOpen);
+            if (shouldOpen) {
+                navigation.querySelector("a")?.focus();
+            }
         });
 
         navigation.addEventListener("click", event => {
@@ -28,6 +32,23 @@
                 menuButton.focus();
             }
         });
+
+        document.addEventListener("click", event => {
+            if (!navigation.classList.contains("is-open")) {
+                return;
+            }
+            if (event.target instanceof Element &&
+                !navigation.contains(event.target) &&
+                !menuButton.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.innerWidth > 680) {
+                closeMenu();
+            }
+        }, { passive: true });
     }
 
     const tabs = Array.from(document.querySelectorAll('[role="tab"][data-skills]'));

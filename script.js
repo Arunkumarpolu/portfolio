@@ -973,18 +973,23 @@ if (contactForm) {
 
         [name, email, serviceRequired, message].forEach(field => setFieldInvalid(field, false));
 
-        if (!name || !email || !serviceRequired || !message ||
-            name.value.trim() === "" ||
-            email.value.trim() === "" ||
-            serviceRequired.value === "" ||
-            message.value.trim() === "") {
+        if (!name || !email || !serviceRequired || !message) {
+            setFormStatus("Unable to initialize the form. Please refresh and try again.", "error");
+            return;
+        }
+
+        const invalidFields = [
+            name.value.trim() === "" ? name : null,
+            email.value.trim() === "" ? email : null,
+            serviceRequired.value === "" ? serviceRequired : null,
+            message.value.trim() === "" ? message : null
+        ].filter(field => field !== null);
+
+        if (invalidFields.length) {
             setFormStatus("Please complete all required fields.", "error");
             showToast("Please complete all required fields.", "error");
-            const invalidField = name.value.trim() === "" ? name :
-                email.value.trim() === "" ? email :
-                    serviceRequired.value === "" ? serviceRequired : message;
-            setFieldInvalid(invalidField, true);
-            invalidField.focus();
+            invalidFields.forEach(field => setFieldInvalid(field, true));
+            invalidFields[0].focus();
             return;
         }
 
@@ -1043,7 +1048,7 @@ if (contactForm) {
             isSubmitting = false;
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.textContent = "Send Message";
+                submitBtn.textContent = "Send message";
             }
         }
 

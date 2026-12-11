@@ -489,6 +489,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     font-size: 12px;
 }
 .contact-form-wrap input:focus, .contact-form-wrap select:focus, .contact-form-wrap textarea:focus { border-color: #9BC9BD; outline: 2px solid #9BC9BD; outline-offset: 1px; }
+.contact-form-wrap [aria-invalid="true"] { border-color: #FFB8AA; box-shadow: 0 0 0 1px #FFB8AA; }
 .contact-form-wrap textarea { resize: vertical; }
 .contact-form-wrap select option { color: var(--white); background: var(--ink); }
 .contact-form-wrap button { justify-self: start; margin-top: 8px; }
