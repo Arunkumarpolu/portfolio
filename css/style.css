@@ -333,7 +333,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .preview-healthcare > img { height: calc(100% - 35px); object-position: top center; }
 .browser-bar { position: relative; z-index: 2; height: 35px; display: flex; align-items: center; gap: 5px; padding: 0 12px; background: #F9FAF8; border-bottom: 1px solid #E3E6E0; }
 .browser-bar > span { width: 6px; height: 6px; border-radius: 50%; background: #C6CDC6; }
-.browser-bar > div { width: 62%; overflow: hidden; margin: auto; padding: 4px 12px; border-radius: 4px; color: #78817D; background: #EFF1ED; font: 8px var(--font-mono); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+.browser-bar > div { width: 62%; overflow: hidden; margin: auto; padding: 4px 12px; border-radius: 4px; color: #515B55; background: #EFF1ED; font: 8px var(--font-mono); text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .preview-caption { position: absolute; right: 0; bottom: 0; left: 0; padding: 10px 14px; color: var(--muted); background: rgb(255 255 255 / .88); font: 9px var(--font-mono); }
 .preview-healthcare .preview-caption { color: #38433F; }
 .work-meta { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--teal); font: 10px var(--font-mono); text-transform: uppercase; }
@@ -355,7 +355,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .mock-sidebar b { width: 70%; height: 9px; background: #91B9AB; }
 .mock-sidebar i { width: 84%; }
 .mock-content { padding: 8px 14px; }
-.mock-content small, .template-heading small { display: block; color: #628275; font: 8px var(--font-mono); }
+.mock-content small, .template-heading small { display: block; color: #3F6253; font: 8px var(--font-mono); }
 .mock-content strong { display: block; margin-top: 7px; font: 500 17px var(--font-display); }
 .index-chart { height: 100px; display: flex; align-items: end; gap: 4%; margin: 12px 0; border-bottom: 1px solid #DCE4DE; background: repeating-linear-gradient(to bottom, transparent 0 24px, #E9EEEA 25px 26px); }
 .index-chart i { width: 6%; height: 32%; background: #79B49C; }
@@ -374,7 +374,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .map-card { position: absolute; top: 13%; left: 8%; width: 37%; padding: 14px; border: 1px solid #E3E8E0; border-radius: 5px; background: #FFF; box-shadow: 0 8px 24px rgb(18 22 28 / .1); }
 .map-card b { display: block; font: 600 12px var(--font-display); }.map-card i { display: block; width: 86%; height: 5px; margin-top: 8px; border-radius: 4px; background: #E5E9E3; }
 .code-preview { height: calc(100% - 35px); display: grid; grid-template-columns: auto 1fr; gap: 18px; align-content: center; padding: 20px; color: #DCEFEA; background: #202A2C; font: 10px/2 var(--font-mono); }
-.code-preview span { color: #E3B04B; }.code-gutter { color: #748481; text-align: right; }
+.code-preview span { color: #E3B04B; }.code-gutter { color: #A0B0AB; text-align: right; }
 
 .service-list { border-top: 1px solid var(--line); }
 .service-row { min-height: 82px; display: grid; grid-template-columns: 50px minmax(190px, .75fr) minmax(0, 1.2fr) 24px; align-items: center; gap: 20px; padding: 12px 8px; border-bottom: 1px solid var(--line); transition: padding .25s ease, background .25s ease; }
