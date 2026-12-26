@@ -5,8 +5,11 @@
     const navigation = document.querySelector("#primary-nav");
 
     if (menuButton && navigation) {
+        const menuLabel = menuButton.querySelector("span");
         const closeMenu = () => {
             menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Open navigation");
+            if (menuLabel) menuLabel.textContent = "Menu";
             navigation.classList.remove("is-open");
         };
 
@@ -14,6 +17,8 @@
             const expanded = menuButton.getAttribute("aria-expanded") === "true";
             const shouldOpen = !expanded;
             menuButton.setAttribute("aria-expanded", String(shouldOpen));
+            menuButton.setAttribute("aria-label", shouldOpen ? "Close navigation" : "Open navigation");
+            if (menuLabel) menuLabel.textContent = shouldOpen ? "Close" : "Menu";
             navigation.classList.toggle("is-open", shouldOpen);
             if (shouldOpen) {
                 navigation.querySelector("a")?.focus();
